@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>The Power Within Flipbook</title>
+<style>
+  body {
+    margin: 0;
+    background: #222;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+
+  #flipbook {
+    width: 800px;
+    height: 600px;
+  }
+
+  #flipbook .page img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+</style>
+
+<!-- jQuery (required for Turn.js) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<!-- Turn.js library -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/turn.js/4.1.0/turn.min.js"></script>
+</head>
+<body>
+
+<div id="flipbook">
+  <!-- Pages -->
+  <!-- You just need the images in the same folder as this file -->
+  <!-- All 45 pages -->
+</div>
+
+<script>
+$(document).ready(function() {
+    const flipbook = $('#flipbook');
+    
+    // Generate 45 pages dynamically
+    for (let i = 1; i <= 45; i++) {
+        let pageNum = String(i).padStart(3, '0'); // 001, 002, ...
+        flipbook.append('<div class="page"><img src="page-' + pageNum + '.jpg" /></div>');
+    }
+
+    // Initialize Turn.js
+    flipbook.turn({
+        width: 800,
+        height: 600,
+        autoCenter: true
+    });
+});
+</script>
+
+</body>
+</html>
